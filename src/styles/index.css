@@ -1,0 +1,365 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cursor: url("/cursor.svg") 2 2, auto;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "VT323", monospace;
+  background: #fbf3df;
+  color: #3a2e2a;
+  /* Crisp pixels everywhere */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: var(--cursor);
+  overflow-x: hidden;
+  font-size: 18px;
+  -webkit-font-smoothing: none;
+}
+
+img,
+canvas,
+svg {
+  image-rendering: pixelated;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: var(--cursor);
+}
+
+/* Pixel scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #e6cfa3;
+}
+::-webkit-scrollbar-thumb {
+  background: #a07d4f;
+  border: 2px solid #5c4433;
+}
+
+::selection {
+  background: #f7d36b;
+  color: #3a2e2a;
+}
+
+@layer components {
+  /* Chunky pixel border made with layered box-shadow (no anti-aliasing). */
+  .pixel-border {
+    box-shadow:
+      0 -4px 0 0 #3a2e2a,
+      0 4px 0 0 #3a2e2a,
+      -4px 0 0 0 #3a2e2a,
+      4px 0 0 0 #3a2e2a;
+  }
+
+  .pixel-panel {
+    @apply bg-cream text-ink;
+    border: 4px solid #3a2e2a;
+    box-shadow:
+      inset 0 0 0 4px #fff8e8,
+      6px 6px 0 0 rgba(58, 46, 42, 0.35);
+  }
+
+  .pixel-heading {
+    font-family: "Press Start 2P", monospace;
+    line-height: 1.5;
+    text-shadow: 2px 2px 0 rgba(58, 46, 42, 0.25);
+  }
+
+  .pixel-tag {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+@layer utilities {
+  .text-stroke-ink {
+    -webkit-text-stroke: 1px #3a2e2a;
+  }
+  .no-cursor {
+    cursor: none;
+  }
+}
+
+/* Respect users who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus ring that fits the pixel theme */
+:focus-visible {
+  outline: 3px dashed #4f8a44;
+  outline-offset: 3px;
+}
+
+/* Scene keyframes (driven by inline styles with per-element durations). */
+@keyframes clav-drift {
+  from { transform: translateX(-12vw); }
+  to { transform: translateX(112vw); }
+}
+@keyframes clav-bird {
+  0% { transform: translate(-12vw, 0); }
+  50% { transform: translate(56vw, -3vh); }
+  100% { transform: translate(112vw, 0); }
+}
+@keyframes clav-flutter {
+  0% { transform: translate(0, 0) rotate(-4deg); }
+  25% { transform: translate(8px, -10px) rotate(4deg); }
+  50% { transform: translate(16px, 4px) rotate(-4deg); }
+  75% { transform: translate(6px, -8px) rotate(4deg); }
+  100% { transform: translate(0, 0) rotate(-4deg); }
+}
+@keyframes clav-grass {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes clav-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes clav-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@keyframes clav-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes clav-rise {
+  from { transform: translateY(0); }
+  to { transform: translateY(-115%); }
+}
+@keyframes clav-rise-fade {
+  0% { opacity: 0; transform: translateY(0) scale(0.9); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-anim] { animation: none !important; }
+}
+
+/* Aim cursor (Balloon Pop, Firefly Catch) */
+@keyframes clav-ripple {
+  from { transform: translate(-50%, -50%) scale(0.3); opacity: 0.8; }
+  to { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+}
+@keyframes clav-reticle-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.12); }
+}
+
+/* Night Mode Color Contrast Adjustments */
+.theme-night h1.text-meadow-deep,
+.theme-night .text-meadow-deep {
+  color: #f7d36b !important; /* Make headers soft gold in night mode */
+}
+
+/* Force dark drop shadow for all headings to make white/gold font pop */
+.theme-night h1,
+.theme-night h2,
+.theme-night h3 {
+  text-shadow: 2px 2px 0 #1a1730, 4px 4px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Headings, paragraphs and spans directly on the dark backdrop should turn cream for readability */
+.theme-night h1:not([class*="bg-cream"] *, [class*="bg-cream"], [class*="bg-parchment"] *, [class*="bg-parchment"], [class*="bg-sun"] *, [class*="bg-sun"], [class*="bg-meadow"] *, [class*="bg-meadow"], .pixel-panel *, [role="log"] *),
+.theme-night h2:not([class*="bg-cream"] *, [class*="bg-cream"], [class*="bg-parchment"] *, [class*="bg-parchment"], [class*="bg-sun"] *, [class*="bg-sun"], [class*="bg-meadow"] *, [class*="bg-meadow"], .pixel-panel *, [role="log"] *),
+.theme-night p:not([class*="bg-cream"] *, [class*="bg-cream"], [class*="bg-parchment"] *, [class*="bg-parchment"], [class*="bg-sun"] *, [class*="bg-sun"], [class*="bg-meadow"] *, [class*="bg-meadow"], .pixel-panel *, [role="log"] *, button *, a *, .postcard-card *),
+.theme-night span:not([class*="bg-cream"] *, [class*="bg-cream"], [class*="bg-parchment"] *, [class*="bg-parchment"], [class*="bg-sun"] *, [class*="bg-sun"], [class*="bg-meadow"] *, [class*="bg-meadow"], .pixel-panel *, [role="log"] *, button *, a *, .pixel-tag, .postcard-card *) {
+  color: #fff8e8 !important;
+  font-weight: 500;
+}
+
+/* Make tagline and description texts readable in dark mode */
+.theme-night .text-ink\/70:not([class*="bg-cream"] *, [class*="bg-cream"], [class*="bg-parchment"] *, [class*="bg-parchment"], [class*="bg-sun"] *, [class*="bg-sun"], [class*="bg-meadow"] *, [class*="bg-meadow"], .pixel-panel *, [role="log"] *, button *, a *, .postcard-card *),
+.theme-night .text-ink\/60:not([class*="bg-cream"] *, [class*="bg-cream"], [class*="bg-parchment"] *, [class*="bg-parchment"], [class*="bg-sun"] *, [class*="bg-sun"], [class*="bg-meadow"] *, [class*="bg-meadow"], .pixel-panel *, [role="log"] *, button *, a *, .postcard-card *) {
+  color: rgba(255, 248, 232, 0.7) !important;
+}
+
+/* Postcard note text styling inside anonymous garden (always use solid dark charcoal color) */
+.postcard-card p,
+.postcard-card span,
+.postcard-card div {
+  color: #1a1a1a !important;
+}
+
+/* Card & Panel Contrast & Borders Fix */
+.panel,
+.card,
+.bg-cream,
+[class*="bg-cream"],
+.bg-parchment,
+[class*="bg-parchment"],
+.bg-sun,
+[class*="bg-sun"],
+.bg-meadow-light,
+[class*="bg-meadow-light"] {
+  border: 3px solid #1a1a1a !important;
+  box-shadow: 4px 4px 0px #1a1a1a !important;
+}
+
+/* Force dark charcoal and remove shadow for text inside light panels */
+.panel h1, .panel h2, .panel h3, .panel p, .panel span, .panel label,
+.card h1, .card h2, .card h3, .card p, .card span, .card label,
+.bg-cream h1, .bg-cream h2, .bg-cream h3, .bg-cream p, .bg-cream span, .bg-cream label,
+[class*="bg-cream"] h1, [class*="bg-cream"] h2, [class*="bg-cream"] h3, [class*="bg-cream"] p, [class*="bg-cream"] span, [class*="bg-cream"] label,
+.bg-parchment h1, .bg-parchment h2, .bg-parchment h3, .bg-parchment p, .bg-parchment span, .bg-parchment label,
+[class*="bg-parchment"] h1, [class*="bg-parchment"] h2, [class*="bg-parchment"] h3, [class*="bg-parchment"] p, [class*="bg-parchment"] span, [class*="bg-parchment"] label,
+.bg-sun h1, .bg-sun h2, .bg-sun h3, .bg-sun p, .bg-sun span, .bg-sun label,
+[class*="bg-sun"] h1, [class*="bg-sun"] h2, [class*="bg-sun"] h3, [class*="bg-sun"] p, [class*="bg-sun"] span, [class*="bg-sun"] label,
+.bg-meadow-light h1, .bg-meadow-light h2, .bg-meadow-light h3, .bg-meadow-light p, .bg-meadow-light span, .bg-meadow-light label,
+[class*="bg-meadow-light"] h1, [class*="bg-meadow-light"] h2, [class*="bg-meadow-light"] h3, [class*="bg-meadow-light"] p, [class*="bg-meadow-light"] span, [class*="bg-meadow-light"] label {
+  color: #1a1a1a !important;
+  text-shadow: none !important;
+}
+
+/* REMOVE ALL FONT SHADOWS GLOBALLY */
+*, h1, h2, h3, h4, p, span, button, a, .font-pixel, [class*="text-shadow"] {
+  text-shadow: none !important;
+}
+
+/* Ensure no shadows inside light panels */
+.panel h1, .panel h2, .panel h3,
+.card h1, .card h2, .card h3,
+.bg-cream h1, .bg-cream h2, .bg-cream h3,
+[class*="bg-cream"] h1, [class*="bg-cream"] h2, [class*="bg-cream"] h3,
+.bg-parchment h1, .bg-parchment h2, .bg-parchment h3,
+[class*="bg-parchment"] h1, [class*="bg-parchment"] h2, [class*="bg-parchment"] h3 {
+  text-shadow: none !important;
+}
+
+/* TopBar Contrast Fixes (Day mode: solid charcoal, Night mode: solid white/cream) */
+header nav a {
+  color: #1a1a1a !important;
+}
+
+.theme-night header {
+  background-color: #1a1730 !important; /* Very dark blue backdrop for header */
+  border-bottom-color: #f7d36b !important; /* Golden bottom border in night mode */
+}
+
+/* Footer styles */
+footer {
+  background-color: #fff8e8 !important;
+  border-top-color: #3a2e2a !important;
+}
+
+.theme-night footer {
+  background-color: #1a1730 !important; /* Very dark blue backdrop for footer */
+  border-top-color: #f7d36b !important; /* Golden top border in night mode */
+}
+
+.theme-night footer span {
+  color: #fff8e8 !important;
+}
+
+.theme-night footer span.text-meadow-deep {
+  color: #f7d36b !important;
+}
+
+
+/* Nav links in header in night mode */
+.theme-night header nav a {
+  color: #f4f4f5 !important;
+}
+
+.theme-night header nav a:hover {
+  border-color: #f7d36b !important;
+  color: #f7d36b !important;
+}
+
+/* Clav brand name in header */
+.theme-night header a.shrink-0 span {
+  color: #f7d36b !important;
+}
+
+/* Profile Level badge and status toggle buttons (all 5 status boxes) in night mode */
+.theme-night header button.bg-cream,
+.theme-night header button.bg-sun,
+.theme-night header a.bg-parchment {
+  border: 3px solid #f4f4f5 !important; /* Solid 3px white/cream border */
+  box-shadow: none !important; /* Keep it flat and clean */
+}
+
+/* Inactive status boxes in night mode */
+.theme-night header button.bg-cream,
+.theme-night header a.bg-parchment {
+  background-color: #2b2545 !important;
+  color: #ffffff !important;
+}
+
+.theme-night header button.bg-cream span,
+.theme-night header a.bg-parchment span {
+  color: #ffffff !important;
+}
+
+/* Active status boxes in night mode (like active weather, music, volume toggles) */
+.theme-night header button.bg-sun {
+  background-color: #f7d36b !important; /* Bright gold background */
+  color: #1a1a1a !important;
+}
+
+.theme-night header button.bg-sun span {
+  color: #1a1a1a !important;
+}
+
+/* Vibe Checker banner and Mood Check-In container styling in night mode (force white text & dark bg) */
+.theme-night section[aria-label="Vibe checker banner"],
+.theme-night div.bg-cream\/95,
+.theme-night .bg-cream\/95 {
+  background-color: #2b2545 !important; /* Deep night-themed purple background */
+}
+
+.theme-night section[aria-label="Vibe checker banner"] h2,
+.theme-night section[aria-label="Vibe checker banner"] p,
+.theme-night div.bg-cream\/95 h2,
+.theme-night .bg-cream\/95 h2 {
+  color: #ffffff !important;
+}
+
+/* Unselected buttons inside light panels/cards use solid dark charcoal color (#1a1a1a) */
+.panel button:not(.bg-meadow, .bg-berry, .bg-sun, .text-cream),
+.card button:not(.bg-meadow, .bg-berry, .bg-sun, .text-cream),
+.bg-cream button:not(.bg-meadow, .bg-berry, .bg-sun, .text-cream),
+[class*="bg-cream"] button:not(.bg-meadow, .bg-berry, .bg-sun, .text-cream),
+.bg-parchment button:not(.bg-meadow, .bg-berry, .bg-sun, .text-cream),
+[class*="bg-parchment"] button:not(.bg-meadow, .bg-berry, .bg-sun, .text-cream) {
+  color: #1a1a1a !important;
+}
+
+/* Ensure score/points badges are highly visible white text on dark background in both light/dark themes */
+span.bg-night,
+.panel span.bg-night,
+.card span.bg-night,
+.bg-cream span.bg-night,
+[class*="bg-cream"] span.bg-night {
+  background-color: #111024 !important;
+  color: #ffffff !important;
+}

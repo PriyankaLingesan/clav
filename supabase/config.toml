@@ -1,0 +1,35 @@
+# clav — Supabase local/project configuration.
+# Used by the Supabase CLI (`supabase start`, `supabase functions deploy`, etc.)
+project_id = "clav"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+# Anonymous sign-in powers the Anonymous Garden + companion memory without
+# requiring an account. Keep it on.
+enable_anonymous_sign_ins = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+# Edge Functions. Verify-JWT off for ai-chat so the local fallback path and
+# anonymous users can reach it; the function does its own validation + rate care.
+[functions.ai-chat]
+verify_jwt = false
